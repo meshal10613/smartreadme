@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>smartreadme</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,400&family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: #0d0f14;
+                --bg2: #13151c;
+                --bg3: #1a1d27;
+                --bg4: #20243280;
+                --border: #2a2e3d;
+                --border2: #363a4d;
+                --accent: #7c6af7;
+                --accent2: #a598ff;
+                --accent-glow: #7c6af720;
+                --green: #2dd4a0;
+                --green-dim: #2dd4a015;
+                --amber: #f5a623;
+                --red: #f06060;
+                --text: #e8eaf2;
+                --text2: #9094a8;
+                --text3: #5c6070;
+                --font-head: "Syne", sans-serif;
+                --font-body: "DM Sans", sans-serif;
+                --font-mono: "DM Mono", monospace;
+                --radius: 12px;
+                --radius-sm: 8px;
+            }
+
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            body {
+                background: var(--bg);
+                color: var(--text);
+                font-family: var(--font-body);
+                font-size: 15px;
+                min-height: 100vh;
+                overflow-x: hidden;
+            }
+
+            /* ── Grid bg ─────────────────────────────────────────────── */
+            body::before {
+                content: "";
+                position: fixed;
+                inset: 0;
+                background-image:
+                    linear-gradient(var(--border) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+                background-size: 40px 40px;
+                opacity: 0.3;
+                pointer-events: none;
+                z-index: 0;
+            }
+
+            /* ── Layout ──────────────────────────────────────────────── */
+            .wrap {
+                position: relative;
+                z-index: 1;
+                max-width: 1100px;
+                margin: 0 auto;
+                padding: 0 24px;
+            }
+
+            /* ── Header ──────────────────────────────────────────────── */
+            header {
+                padding: 48px 0 32px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+            }
+
+            .logo {
+                font-family: var(--font-head);
+                font-size: 22px;
+                font-weight: 700;
+                letter-spacing: -0.5px;
+                color: var(--text);
+            }
+
+            .logo span {
+                color: var(--accent2);
+            }
+
+            .badge-version {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--text3);
+                border: 1px solid var(--border);
+                padding: 3px 10px;
+                border-radius: 20px;
+            }
+
+            /* ── Hero ────────────────────────────────────────────────── */
+            .hero {
+                padding: 40px 0 60px;
+                text-align: center;
+            }
+
+            .hero-tag {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--accent2);
+                border: 1px solid var(--accent) 40;
+                background: var(--accent-glow);
+                padding: 5px 14px;
+                border-radius: 20px;
+                margin-bottom: 28px;
+            }
+
+            .hero-tag::before {
+                content: "●";
+                font-size: 8px;
+            }
+
+            h1 {
+                font-family: var(--font-head);
+                font-size: clamp(42px, 6vw, 72px);
+                font-weight: 800;
+                line-height: 1.05;
+                letter-spacing: -2px;
+                color: var(--text);
+                margin-bottom: 20px;
+            }
+
+            h1 em {
+                font-style: normal;
+                color: var(--accent2);
+                position: relative;
+            }
+
+            .hero-sub {
+                font-size: 17px;
+                color: var(--text2);
+                max-width: 520px;
+                margin: 0 auto 40px;
+                line-height: 1.7;
+            }
+
+            .hero-actions {
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                padding: 12px 24px;
+                border-radius: var(--radius-sm);
+                font-family: var(--font-body);
+                font-size: 14px;
+                font-weight: 500;
+                cursor: pointer;
+                border: none;
+                transition: all 0.15s ease;
+                text-decoration: none;
+            }
+
+            .btn-primary {
+                background: var(--accent);
+                color: #fff;
+            }
+
+            .btn-primary:hover {
+                background: var(--accent2);
+                transform: translateY(-1px);
+            }
+
+            .btn-ghost {
+                background: transparent;
+                color: var(--text2);
+                border: 1px solid var(--border2);
+            }
+
+            .btn-ghost:hover {
+                background: var(--bg3);
+                color: var(--text);
+            }
+
+            /* ── Install strip ───────────────────────────────────────── */
+            .install-strip {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 14px 20px;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 480px;
+                margin: 0 auto 20px;
+                gap: 12px;
+            }
+
+            .install-strip code {
+                font-family: var(--font-mono);
+                font-size: 14px;
+                color: var(--green);
+            }
+
+            .copy-btn {
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                color: var(--text2);
+                font-size: 12px;
+                padding: 5px 12px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-family: var(--font-mono);
+                transition: all 0.1s;
+                white-space: nowrap;
+            }
+
+            .copy-btn:hover {
+                color: var(--text);
+                border-color: var(--accent);
+            }
+            .copy-btn.copied {
+                color: var(--green);
+                border-color: var(--green);
+            }
+
+            /* ── external links ── */
+            .hero-links {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 18px;
+                margin-bottom: 40px;
+            }
+            .hero-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                background: var(--bg2);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-radius: 9px;
+                padding: 8px 14px;
+                font-family: "Sora", sans-serif;
+                font-size: 12.5px;
+                font-weight: 500;
+                color: var(--sub);
+                text-decoration: none;
+                transition:
+                    border-color 0.2s,
+                    color 0.2s,
+                    background 0.2s,
+                    box-shadow 0.2s;
+            }
+            .hero-link:hover {
+                color: var(--text);
+                background: rgba(255, 255, 255, 0.07);
+                border-color: var(--accent);
+                box-shadow: 0 0 20px rgba(255, 255, 255, 0.04);
+            }
+            .hero-link svg {
+                width: 15px;
+                height: 15px;
+                flex-shrink: 0;
+                opacity: 0.7;
+            }
+            .hero-link:hover svg {
+                opacity: 1;
+            }
+            .hero-link-divider {
+                width: 1px;
+                height: 18px;
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            /* ── Main content columns ────────────────────────────────── */
+            .main-grid {
+                display: grid;
+                grid-template-columns: 360px 1fr;
+                gap: 24px;
+                align-items: start;
+                margin-bottom: 60px;
+            }
+
+            @media (max-width: 800px) {
+                .main-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+
+            /* ── Panel ───────────────────────────────────────────────── */
+            .panel {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                overflow: hidden;
+            }
+
+            .panel-header {
+                padding: 14px 18px;
+                border-bottom: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+            }
+
+            .panel-title {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--text3);
+                text-transform: uppercase;
+                letter-spacing: 0.8px;
+            }
+
+            .dot-row {
+                display: flex;
+                gap: 6px;
+            }
+            .dot {
+                width: 10px;
+                height: 10px;
+                border-radius: 50%;
+            }
+            .dot-r {
+                background: #f06060;
+            }
+            .dot-y {
+                background: var(--amber);
+            }
+            .dot-g {
+                background: var(--green);
+            }
+
+            /* ── Input panel ─────────────────────────────────────────── */
+            .input-panel .panel-body {
+                padding: 18px;
+            }
+
+            .field {
+                margin-bottom: 16px;
+            }
+
+            .field label {
+                display: block;
+                font-size: 12px;
+                font-family: var(--font-mono);
+                color: var(--text3);
+                margin-bottom: 7px;
+                text-transform: uppercase;
+                letter-spacing: 0.6px;
+            }
+
+            .field input,
+            .field select,
+            .field textarea {
+                width: 100%;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: var(--radius-sm);
+                color: var(--text);
+                font-family: var(--font-body);
+                font-size: 14px;
+                padding: 9px 12px;
+                outline: none;
+                transition: border-color 0.15s;
+            }
+
+            .field input:focus,
+            .field select:focus,
+            .field textarea:focus {
+                border-color: var(--accent);
+            }
+
+            .field textarea {
+                resize: vertical;
+                min-height: 70px;
+            }
+
+            .field select option {
+                background: var(--bg3);
+            }
+
+            /* ── Stack search + add ──────────────────────────────────── */
+            .stack-controls {
+                display: flex;
+                gap: 7px;
+                margin-bottom: 10px;
+            }
+
+            .stack-search-wrap {
+                position: relative;
+                flex: 1;
+            }
+
+            .stack-search-icon {
+                position: absolute;
+                left: 9px;
+                top: 50%;
+                transform: translateY(-50%);
+                pointer-events: none;
+                color: var(--text3);
+                width: 13px;
+                height: 13px;
+            }
+
+            #stack-search {
+                width: 100%;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: 6px;
+                color: var(--text);
+                font-family: var(--font-mono);
+                font-size: 12px;
+                padding: 7px 10px 7px 30px;
+                outline: none;
+                transition: border-color 0.15s;
+            }
+
+            #stack-search:focus {
+                border-color: var(--accent);
+            }
+            #stack-search::placeholder {
+                color: var(--text3);
+            }
+
+            .stack-add-btn {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                background: var(--bg3);
+                border: 1px solid var(--border2);
+                border-radius: 6px;
+                color: var(--text2);
+                font-family: var(--font-mono);
+                font-size: 12px;
+                padding: 7px 12px;
+                cursor: pointer;
+                white-space: nowrap;
+                transition: all 0.12s;
+            }
+
+            .stack-add-btn:hover {
+                border-color: var(--accent);
+                color: var(--accent2);
+            }
+
+            .stack-no-results {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--text3);
+                padding: 8px 4px;
+                display: none;
+            }
+
+            /* ── Stack tags ──────────────────────────────────────────── */
+            .stack-grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 7px;
+            }
+
+            .stack-tag {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                background: var(--bg3);
+                border: 1px solid var(--border);
+                border-radius: 6px;
+                padding: 6px 8px;
+                font-size: 12px;
+                cursor: pointer;
+                transition: all 0.12s;
+                color: var(--text2);
+                user-select: none;
+                overflow: hidden;
+            }
+
+            .stack-tag input {
+                display: none;
+            }
+            .stack-tag:hover {
+                border-color: var(--border2);
+                color: var(--text);
+            }
+
+            .stack-tag.active {
+                border-color: var(--accent) 80;
+                background: var(--accent-glow);
+                color: var(--accent2);
+            }
+
+            .stack-tag.custom-tag {
+                border-style: dashed;
+            }
+
+            .stack-tag.custom-tag .stack-remove {
+                display: flex;
+                margin-left: auto;
+                opacity: 0;
+                flex-shrink: 0;
+                transition: opacity 0.12s;
+                cursor: pointer;
+            }
+
+            .stack-tag.custom-tag:hover .stack-remove {
+                opacity: 1;
+            }
+
+            .stack-tag-label {
+                overflow: hidden;
+                text-overflow: ellipsis;
+                white-space: nowrap;
+                min-width: 0;
+            }
+
+            .stack-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--border2);
+                flex-shrink: 0;
+            }
+
+            .stack-tag.active .stack-dot {
+                background: var(--accent2);
+            }
+
+            /* ── Env section ─────────────────────────────────────────── */
+            .env-section {
+                background: var(--bg3);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                padding: 12px;
+                margin-top: 8px;
+            }
+
+            .env-section textarea {
+                background: transparent;
+                border: none;
+                color: var(--green);
+                font-family: var(--font-mono);
+                font-size: 12px;
+                width: 100%;
+                resize: vertical;
+                min-height: 80px;
+                outline: none;
+                line-height: 1.6;
+            }
+
+            .env-hint {
+                font-size: 11px;
+                color: var(--text3);
+                font-family: var(--font-mono);
+                margin-bottom: 6px;
+            }
+
+            /* ── Generate button ─────────────────────────────────────── */
+            .generate-btn {
+                width: 100%;
+                background: var(--accent);
+                color: #fff;
+                border: none;
+                border-radius: var(--radius-sm);
+                padding: 13px;
+                font-family: var(--font-head);
+                font-size: 15px;
+                font-weight: 600;
+                cursor: pointer;
+                letter-spacing: 0.3px;
+                transition: all 0.15s;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                margin-top: 20px;
+            }
+
+            .generate-btn:hover {
+                background: var(--accent2);
+                transform: translateY(-1px);
+            }
+            .generate-btn:active {
+                transform: translateY(0);
+            }
+
+            .generate-btn.loading {
+                background: var(--bg3);
+                color: var(--text2);
+                cursor: default;
+            }
+
+            /* ── Output panel ────────────────────────────────────────── */
+            .output-panel {
+                position: sticky;
+                top: 24px;
+            }
+
+            .output-panel .panel-header {
+                justify-content: space-between;
+            }
+
+            .output-tabs {
+                display: flex;
+                gap: 4px;
+            }
+
+            .tab {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                padding: 4px 10px;
+                border-radius: 5px;
+                cursor: pointer;
+                color: var(--text3);
+                border: 1px solid transparent;
+                transition: all 0.1s;
+            }
+
+            .tab.active {
+                background: var(--bg3);
+                border-color: var(--border2);
+                color: var(--text);
+            }
+
+            .output-body {
+                padding: 20px;
+                max-height: 620px;
+                overflow-y: auto;
+            }
+
+            /* ── Markdown preview ────────────────────────────────────── */
+            .md-preview {
+                font-family: var(--font-body);
+                font-size: 14px;
+                line-height: 1.7;
+                color: var(--text2);
+            }
+
+            .md-preview h1 {
+                font-family: var(--font-head);
+                font-size: 26px;
+                font-weight: 700;
+                color: var(--text);
+                letter-spacing: -1px;
+                margin-bottom: 10px;
+                line-height: 1.2;
+            }
+
+            .md-preview h2 {
+                font-family: var(--font-head);
+                font-size: 18px;
+                font-weight: 600;
+                color: var(--text);
+                margin: 22px 0 10px;
+                letter-spacing: -0.3px;
+            }
+
+            .md-preview h3 {
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin: 16px 0 8px;
+            }
+
+            .md-preview blockquote {
+                border-left: 3px solid var(--accent);
+                padding-left: 14px;
+                color: var(--text2);
+                font-style: italic;
+                margin: 8px 0 16px;
+            }
+
+            .md-preview hr {
+                border: none;
+                border-top: 1px solid var(--border);
+                margin: 20px 0;
+            }
+
+            .md-preview pre {
+                background: var(--bg3);
+                border: 1px solid var(--border);
+                border-radius: var(--radius-sm);
+                padding: 14px;
+                overflow-x: auto;
+                margin: 10px 0 16px;
+            }
+
+            .md-preview code {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--green);
+            }
+
+            .md-preview p code,
+            .md-preview li code {
+                background: var(--bg3);
+                border: 1px solid var(--border);
+                padding: 1px 6px;
+                border-radius: 4px;
+                font-size: 12px;
+                color: var(--accent2);
+            }
+
+            .md-preview ul,
+            .md-preview ol {
+                padding-left: 20px;
+                margin: 6px 0 14px;
+            }
+
+            .md-preview li {
+                margin-bottom: 5px;
+            }
+
+            .md-preview table {
+                width: 100%;
+                border-collapse: collapse;
+                font-size: 13px;
+                margin: 10px 0 16px;
+            }
+
+            .md-preview th {
+                background: var(--bg3);
+                border: 1px solid var(--border);
+                padding: 7px 12px;
+                text-align: left;
+                font-weight: 500;
+                color: var(--text);
+            }
+
+            .md-preview td {
+                border: 1px solid var(--border);
+                padding: 7px 12px;
+            }
+
+            .md-preview p {
+                margin-bottom: 12px;
+            }
+
+            .md-preview img {
+                max-width: 100%;
+                border-radius: 6px;
+            }
+
+            /* badge images inline */
+            .md-preview p img {
+                display: inline;
+                height: 20px;
+                vertical-align: middle;
+                margin-right: 4px;
+            }
+
+            /* ── Raw source ──────────────────────────────────────────── */
+            .raw-source {
+                font-family: var(--font-mono);
+                font-size: 12px;
+                color: var(--text2);
+                white-space: pre-wrap;
+                line-height: 1.7;
+                display: none;
+            }
+
+            /* ── Empty state ─────────────────────────────────────────── */
+            .empty-state {
+                text-align: center;
+                padding: 60px 20px;
+                color: var(--text3);
+            }
+
+            .empty-state .icon {
+                font-size: 40px;
+                margin-bottom: 16px;
+            }
+
+            .empty-state p {
+                font-size: 14px;
+                line-height: 1.6;
+            }
+
+            /* ── Download bar ────────────────────────────────────────── */
+            .download-bar {
+                padding: 12px 18px;
+                border-top: 1px solid var(--border);
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                display: none;
+            }
+
+            .download-bar.show {
+                display: flex;
+            }
+
+            .success-tag {
+                font-family: var(--font-mono);
+                font-size: 11px;
+                color: var(--green);
+                display: flex;
+                align-items: center;
+                gap: 6px;
+            }
+
+            .success-tag::before {
+                content: "✓";
+            }
+
+            .btn-dl {
+                background: var(--green-dim);
+                border: 1px solid var(--green) 40;
+                color: var(--green);
+                font-size: 12px;
+                padding: 6px 14px;
+                border-radius: 6px;
+                cursor: pointer;
+                font-family: var(--font-mono);
+                transition: all 0.1s;
+            }
+
+            .btn-dl:hover {
+                background: var(--green) 20;
+            }
+
+            /* ── Features strip ──────────────────────────────────────── */
+            .features {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+                gap: 16px;
+                margin-bottom: 80px;
+            }
+
+            .feature-card {
+                background: var(--bg2);
+                border: 1px solid var(--border);
+                border-radius: var(--radius);
+                padding: 20px;
+                transition: border-color 0.2s;
+            }
+
+            .feature-card:hover {
+                border-color: var(--border2);
+            }
+
+            .feature-icon {
+                font-size: 22px;
+                margin-bottom: 12px;
+            }
+
+            .feature-card h3 {
+                font-family: var(--font-head);
+                font-size: 15px;
+                font-weight: 600;
+                color: var(--text);
+                margin-bottom: 6px;
+            }
+
+            .feature-card p {
+                font-size: 13px;
+                color: var(--text3);
+                line-height: 1.6;
+            }
+
+            /* ── Scrollbar ───────────────────────────────────────────── */
+            ::-webkit-scrollbar {
+                width: 6px;
+                height: 6px;
+            }
+            ::-webkit-scrollbar-track {
+                background: transparent;
+            }
+            ::-webkit-scrollbar-thumb {
+                background: var(--border2);
+                border-radius: 3px;
+            }
+
+            /* ── Loader spinner ──────────────────────────────────────── */
+            @keyframes spin {
+                to {
+                    transform: rotate(360deg);
+                }
+            }
+            .spinner {
+                width: 16px;
+                height: 16px;
+                border: 2px solid var(--border2);
+                border-top-color: var(--accent2);
+                border-radius: 50%;
+                animation: spin 0.7s linear infinite;
+            }
+
+            /* ── Scan animation ──────────────────────────────────────── */
+            @keyframes scan {
+                0% {
+                    transform: translateY(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(40px);
+                    opacity: 0;
+                }
+            }
+
+            .scan-line {
+                height: 2px;
+                background: linear-gradient(
+                    90deg,
+                    transparent,
+                    var(--accent),
+                    transparent
+                );
+                border-radius: 2px;
+                animation: scan 1s ease-in-out infinite;
+                display: none;
+            }
+
+            .scanning .scan-line {
+                display: block;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrap">
+            <!-- Header -->
+            <header>
+                <div class="logo">smart<span>readme</span></div>
+                <span class="badge-version">v1.0.0</span>
+            </header>
+
+            <!-- Hero -->
+            <div class="hero">
+                <div class="hero-tag">
+                    Project Scanner &amp; README Generator
+                </div>
+                <h1>Generate a <em>professional</em><br />README instantly</h1>
+                <p class="hero-sub">
+                    Fill in your project details below. smartreadme scans your
+                    stack, scripts, and environment — and generates a polished,
+                    publish-ready README.md.
+                </p>
+            </div>
+
+            <!-- Install strip -->
+            <div class="install-strip">
+                <code>npm install -g smartreadme</code>
+                <button class="copy-btn" id="copy-install">copy</button>
+            </div>
+
+            <!-- GitHub + npm links -->
+            <div class="hero-links">
+                <a
+                    class="hero-link"
+                    href="https://github.com/meshal10613/toasty-elegant"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View on GitHub"
+                >
+                    <!-- GitHub mark -->
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"
+                        />
+                    </svg>
+                    GitHub
+                </a>
+                <div class="hero-link-divider"></div>
+                <a
+                    class="hero-link"
+                    href="https://www.npmjs.com/package/toasty-elegant"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View on npm"
+                >
+                    <!-- npm logo mark -->
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                    >
+                        <path
+                            d="M1.763 0C.786 0 0 .786 0 1.763v20.474C0 23.214.786 24 1.763 24h20.474C23.214 24 24 23.214 24 22.237V1.763C24 .786 23.214 0 22.237 0zM5.13 5.323l13.837.019-.009 13.836h-3.464l.01-10.382h-3.456l-.013 10.382H5.113z"
+                        />
+                    </svg>
+                    npm
+                </a>
+            </div>
+
+            <!-- Main grid -->
+            <div class="main-grid">
+                <!-- LEFT: Input panel -->
+                <div class="panel input-panel" id="input-panel">
+                    <div class="panel-header">
+                        <div class="dot-row">
+                            <div class="dot dot-r"></div>
+                            <div class="dot dot-y"></div>
+                            <div class="dot dot-g"></div>
+                        </div>
+                        <span class="panel-title">project config</span>
+                    </div>
+                    <div class="panel-body">
+                        <div class="field">
+                            <label>Package Name</label>
+                            <input
+                                type="text"
+                                id="pkg-name"
+                                placeholder="my-awesome-package"
+                                value="my-awesome-package"
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label>Description</label>
+                            <textarea
+                                id="pkg-desc"
+                                placeholder="What does your project do?"
+                            >
+A blazing fast utility library for Node.js developers.</textarea
+                            >
+                        </div>
+
+                        <div class="field">
+                            <label>Project Type</label>
+                            <select id="pkg-type">
+                                <option value="Node.js Library">
+                                    Node.js Library
+                                </option>
+                                <option value="Backend API">Backend API</option>
+                                <option value="Frontend Web App">
+                                    Frontend Web App
+                                </option>
+                                <option value="Full-Stack Web App">
+                                    Full-Stack Web App
+                                </option>
+                                <option value="CLI Tool">CLI Tool</option>
+                                <option value="Desktop App">Desktop App</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Author</label>
+                            <input
+                                type="text"
+                                id="pkg-author"
+                                placeholder="Your Name"
+                                value=""
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label>License</label>
+                            <select id="pkg-license">
+                                <option value="MIT" selected>MIT</option>
+                                <option value="Apache-2.0">Apache 2.0</option>
+                                <option value="GPL-3.0">GPL 3.0</option>
+                                <option value="ISC">ISC</option>
+                                <option value="BSD-2-Clause">
+                                    BSD 2-Clause
+                                </option>
+                                <option value="Unlicensed">Unlicensed</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label>Tech Stack</label>
+                            <div class="stack-controls">
+                                <div class="stack-search-wrap">
+                                    <svg
+                                        class="stack-search-icon"
+                                        viewBox="0 0 16 16"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.5"
+                                    >
+                                        <circle cx="6.5" cy="6.5" r="4.5" />
+                                        <path
+                                            d="M11 11l3 3"
+                                            stroke-linecap="round"
+                                        />
+                                    </svg>
+                                    <input
+                                        type="text"
+                                        id="stack-search"
+                                        placeholder="search or type custom..."
+                                        autocomplete="off"
+                                    />
+                                </div>
+                                <button
+                                    class="stack-add-btn"
+                                    id="stack-add-btn"
+                                    title="Add custom tech"
+                                >
+                                    <svg
+                                        width="12"
+                                        height="12"
+                                        viewBox="0 0 12 12"
+                                        fill="none"
+                                        stroke="currentColor"
+                                        stroke-width="1.8"
+                                        stroke-linecap="round"
+                                    >
+                                        <path d="M6 1v10M1 6h10" />
+                                    </svg>
+                                    Add
+                                </button>
+                            </div>
+                            <div class="stack-no-results" id="stack-no-results">
+                                No results — press Add or hit Enter to add
+                                custom
+                            </div>
+                            <div class="stack-grid" id="stack-grid">
+                                <!-- filled by JS -->
+                            </div>
+                        </div>
+
+                        <div class="field">
+                            <label
+                                >Scripts (comma-separated, e.g.
+                                dev,build,test)</label
+                            >
+                            <input
+                                type="text"
+                                id="pkg-scripts"
+                                placeholder="dev,build,test,lint"
+                                value="dev,build,test,lint"
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label>Has Docker?</label>
+                            <select id="pkg-docker">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label
+                                >.env Variables (paste your real .env — values
+                                will be masked)</label
+                            >
+                            <div class="env-section">
+                                <div class="env-hint">
+                                    # paste your real .env below — values are
+                                    replaced with examples
+                                </div>
+                                <textarea
+                                    id="env-input"
+                                    placeholder="DATABASE_URL=mongodb://localhost/prod&#10;JWT_SECRET=super_secret_key_123&#10;API_KEY=sk-real-key-here&#10;PORT=3000&#10;NODE_ENV=production"
+                                ></textarea>
+                            </div>
+                        </div>
+
+                        <button
+                            class="generate-btn"
+                            id="generate-btn"
+                            onclick="generateReadme()"
+                        >
+                            <svg
+                                width="16"
+                                height="16"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                            >
+                                <path
+                                    d="M8 1L14 8L8 15M2 8H14"
+                                    stroke="currentColor"
+                                    stroke-width="1.5"
+                                    stroke-linecap="round"
+                                />
+                            </svg>
+                            Generate README
+                        </button>
+                    </div>
+                </div>
+
+                <!-- RIGHT: Output panel -->
+                <div class="panel output-panel">
+                    <div class="panel-header">
+                        <div class="output-tabs">
+                            <div
+                                class="tab active"
+                                onclick="switchTab('preview')"
+                            >
+                                Preview
+                            </div>
+                            <div class="tab" onclick="switchTab('raw')">
+                                Raw
+                            </div>
+                        </div>
+                        <span class="panel-title" id="output-label"
+                            >output</span
+                        >
+                    </div>
+
+                    <div class="scan-line" id="scan-line"></div>
+
+                    <div class="output-body" id="output-body">
+                        <div class="empty-state" id="empty-state">
+                            <div class="icon">📄</div>
+                            <p>
+                                Fill in your project details<br />and click
+                                <strong>Generate README</strong>
+                            </p>
+                        </div>
+                        <div
+                            class="md-preview"
+                            id="md-preview"
+                            style="display: none"
+                        ></div>
+                        <pre class="raw-source" id="raw-source"></pre>
+                    </div>
+
+                    <div class="download-bar" id="download-bar">
+                        <span class="success-tag">README.md ready</span>
+                        <button class="btn-dl" onclick="downloadReadme()">
+                            ⬇ Download README.md
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Smart Scanning</h3>
+                    <p>
+                        Reads package.json, detects frameworks, scripts, and
+                        project type automatically.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔐</div>
+                    <h3>Safe .env Handling</h3>
+                    <p>
+                        Real env values are replaced with safe example
+                        placeholders — never leaked in docs.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏷️</div>
+                    <h3>Auto Badges</h3>
+                    <p>
+                        Generates npm, license, and tech stack badges
+                        automatically based on your config.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Zero Config CLI</h3>
+                    <p>
+                        Run
+                        <code
+                            style="
+                                color: var(--accent2);
+                                font-family: var(--font-mono);
+                                font-size: 12px;
+                            "
+                            >smartreadme</code
+                        >
+                        in any project directory. Done in seconds.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🐳</div>
+                    <h3>Docker Support</h3>
+                    <p>
+                        Detects Dockerfile/docker-compose and adds a Docker
+                        usage section automatically.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3>Auto Backup</h3>
+                    <p>
+                        Existing README is backed up before overwriting — never
+                        lose your old docs.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- marked.js for markdown rendering -->
+        <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+        <script>
+            // ── Stack options ───────────────────────────────────────────────────────────
+            const STACKS = [
+                "React",
+                "Vue",
+                "Next.js",
+                "Nuxt.js",
+                "Angular",
+                "Svelte",
+                "TypeScript",
+                "JavaScript",
+                "Node.js",
+                "Express",
+                "Fastify",
+                "NestJS",
+                "Koa",
+                "Hono",
+                "MongoDB",
+                "PostgreSQL",
+                "MySQL",
+                "Redis",
+                "SQLite",
+                "Tailwind",
+                "Prisma",
+                "Drizzle",
+                "GraphQL",
+                "tRPC",
+                "Jest",
+                "Vitest",
+                "Vite",
+                "Webpack",
+                "Rollup",
+                "Docker",
+                "Kubernetes",
+                "AWS",
+                "Vercel",
+                "Netlify",
+                "Socket.io",
+                "Stripe",
+                "Zod",
+                "Redux",
+                "Zustand",
+                "Electron",
+                "React Native",
+                "Expo",
+            ];
+
+            // Tracks custom-added stacks (not in the default list)
+            const customStacks = [];
+
+            const grid = document.getElementById("stack-grid");
+            const searchInput = document.getElementById("stack-search");
+            const addBtn = document.getElementById("stack-add-btn");
+            const noResults = document.getElementById("stack-no-results");
+
+            // Build a tag element
+            function makeTag(name, isCustom) {
+                const el = document.createElement("div");
+                el.className = "stack-tag" + (isCustom ? " custom-tag" : "");
+                el.dataset.name = name;
+
+                const dot = document.createElement("span");
+                dot.className = "stack-dot";
+
+                const label = document.createElement("span");
+                label.className = "stack-tag-label";
+                label.textContent = name;
+
+                el.appendChild(dot);
+                el.appendChild(label);
+
+                if (isCustom) {
+                    // Remove button for custom tags
+                    const rm = document.createElement("span");
+                    rm.className = "stack-remove";
+                    rm.title = "Remove";
+                    rm.innerHTML = `<svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>`;
+                    rm.onclick = (e) => {
+                        e.stopPropagation();
+                        const idx = customStacks.indexOf(name);
+                        if (idx !== -1) customStacks.splice(idx, 1);
+                        el.remove();
+                        filterStack(searchInput.value);
+                    };
+                    el.appendChild(rm);
+                }
+
+                el.onclick = () => el.classList.toggle("active");
+                return el;
+            }
+
+            // Render all default tags into grid
+            function renderDefaultTags() {
+                STACKS.forEach((s) => grid.appendChild(makeTag(s, false)));
+            }
+
+            renderDefaultTags();
+
+            // Filter visible tags based on search query
+            function filterStack(query) {
+                const q = query.trim().toLowerCase();
+                let visibleCount = 0;
+
+                grid.querySelectorAll(".stack-tag").forEach((el) => {
+                    const name = el.dataset.name.toLowerCase();
+                    const show = !q || name.includes(q);
+                    el.style.display = show ? "" : "none";
+                    if (show) visibleCount++;
+                });
+
+                // Show "no results" hint only when query typed and nothing matches
+                const queryTyped = q.length > 0;
+                const exactExists = [
+                    ...grid.querySelectorAll(".stack-tag"),
+                ].some((el) => el.dataset.name.toLowerCase() === q);
+                noResults.style.display =
+                    queryTyped && visibleCount === 0 && !exactExists
+                        ? "block"
+                        : "none";
+            }
+
+            // Add a custom tag
+            function addCustomTag() {
+                const name = searchInput.value.trim();
+                if (!name) return;
+
+                // Don't add duplicates
+                const alreadyExists = [
+                    ...grid.querySelectorAll(".stack-tag"),
+                ].some(
+                    (el) =>
+                        el.dataset.name.toLowerCase() === name.toLowerCase(),
+                );
+                if (alreadyExists) {
+                    // Just activate the existing tag instead
+                    const existing = [
+                        ...grid.querySelectorAll(".stack-tag"),
+                    ].find(
+                        (el) =>
+                            el.dataset.name.toLowerCase() ===
+                            name.toLowerCase(),
+                    );
+                    if (existing) {
+                        existing.classList.add("active");
+                        existing.style.display = "";
+                    }
+                    searchInput.value = "";
+                    filterStack("");
+                    return;
+                }
+
+                const proper = name.charAt(0).toUpperCase() + name.slice(1);
+                customStacks.push(proper);
+                const tag = makeTag(proper, true);
+                tag.classList.add("active"); // auto-select new custom tags
+                grid.appendChild(tag);
+
+                searchInput.value = "";
+                filterStack("");
+            }
+
+            // Search input: filter on type
+            searchInput.addEventListener("input", () =>
+                filterStack(searchInput.value),
+            );
+
+            // Enter key: add custom if no exact match visible
+            searchInput.addEventListener("keydown", (e) => {
+                if (e.key === "Enter") {
+                    e.preventDefault();
+                    const q = searchInput.value.trim().toLowerCase();
+                    const exactExists = [
+                        ...grid.querySelectorAll(".stack-tag"),
+                    ].some(
+                        (el) =>
+                            el.dataset.name.toLowerCase() === q &&
+                            el.style.display !== "none",
+                    );
+                    if (!exactExists && q) addCustomTag();
+                }
+            });
+
+            // Add button click
+            addBtn.onclick = () => {
+                if (searchInput.value.trim()) addCustomTag();
+                else searchInput.focus();
+            };
+
+            // ── Copy install ────────────────────────────────────────────────────────────
+            document.getElementById("copy-install").onclick = function () {
+                navigator.clipboard.writeText("npm install -g smartreadme");
+                this.textContent = "copied!";
+                this.classList.add("copied");
+                setTimeout(() => {
+                    this.textContent = "copy";
+                    this.classList.remove("copied");
+                }, 2000);
+            };
+
+            // ── Tab switch ──────────────────────────────────────────────────────────────
+            let activeTab = "preview";
+            function switchTab(tab) {
+                activeTab = tab;
+                document
+                    .querySelectorAll(".tab")
+                    .forEach((t) => t.classList.remove("active"));
+                event.target.classList.add("active");
+                if (tab === "preview") {
+                    document.getElementById("md-preview").style.display =
+                        "block";
+                    document.getElementById("raw-source").style.display =
+                        "none";
+                } else {
+                    document.getElementById("md-preview").style.display =
+                        "none";
+                    document.getElementById("raw-source").style.display =
+                        "block";
+                }
+            }
+
+            // ── Env masker ──────────────────────────────────────────────────────────────
+            function maskEnv(raw) {
+                if (!raw.trim()) return null;
+                const lines = raw.split("\n");
+                const result = lines.map((line) => {
+                    const trimmed = line.trim();
+                    if (!trimmed || trimmed.startsWith("#")) return line;
+                    const eq = trimmed.indexOf("=");
+                    if (eq === -1) return line;
+                    const key = trimmed.substring(0, eq).trim();
+                    return `${key}=${guessExampleValue(key)}`;
+                });
+                return result.join("\n");
+            }
+
+            function guessExampleValue(key) {
+                const k = key.toLowerCase();
+                if (
+                    k.includes("secret") ||
+                    k.includes("password") ||
+                    k.includes("pass")
+                )
+                    return "your_secret_here";
+                if (
+                    (k.includes("api") || k.includes("private")) &&
+                    k.includes("key")
+                )
+                    return "your_api_key_here";
+                if (k.includes("token")) return "your_token_here";
+                if (
+                    k.includes("database") &&
+                    (k.includes("url") || k.includes("uri"))
+                )
+                    return "mongodb://localhost:27017/your_db";
+                if (k.includes("redis")) return "redis://localhost:6379";
+                if (k.includes("postgres") && k.includes("url"))
+                    return "postgresql://user:password@localhost:5432/your_db";
+                if (k.includes("url") || k.includes("uri"))
+                    return "https://your-url.com";
+                if (k.includes("host")) return "localhost";
+                if (k.includes("port")) return "3000";
+                if (k.includes("email") || k.includes("mail"))
+                    return "your@email.com";
+                if (k.includes("env") || k.includes("mode"))
+                    return "development";
+                if (k.includes("debug") || k.includes("enable")) return "false";
+                if (k.includes("expire") || k.includes("ttl")) return "3600";
+                return "your_value_here";
+            }
+
+            // ── README builder ──────────────────────────────────────────────────────────
+            let generatedMarkdown = "";
+
+            function generateReadme() {
+                const btn = document.getElementById("generate-btn");
+                btn.classList.add("loading");
+                btn.innerHTML =
+                    '<div class="spinner"></div> Scanning project...';
+
+                document
+                    .getElementById("scan-line")
+                    .parentElement.classList.add("scanning");
+
+                setTimeout(() => buildAndRender(), 700);
+            }
+
+            function buildAndRender() {
+                const name =
+                    document.getElementById("pkg-name").value.trim() ||
+                    "my-project";
+                const desc = document.getElementById("pkg-desc").value.trim();
+                const type = document.getElementById("pkg-type").value;
+                const author = document
+                    .getElementById("pkg-author")
+                    .value.trim();
+                const license = document.getElementById("pkg-license").value;
+                const docker =
+                    document.getElementById("pkg-docker").value === "yes";
+                const envRaw = document
+                    .getElementById("env-input")
+                    .value.trim();
+                const scriptsRaw = document
+                    .getElementById("pkg-scripts")
+                    .value.trim();
+
+                const stack = [
+                    ...document.querySelectorAll(".stack-tag.active"),
+                ].map((el) => el.dataset.name);
+                const scripts = scriptsRaw
+                    ? scriptsRaw
+                          .split(",")
+                          .map((s) => s.trim())
+                          .filter(Boolean)
+                    : [];
+                const envMasked = maskEnv(envRaw);
+
+                const formattedName = name
+                    .replace(/[-_]/g, " ")
+                    .replace(/\b\w/g, (c) => c.toUpperCase());
+
+                // ── Badge builder ─────────────────────────────────────────────────────────
+                const stackBadges = {
+                    React: "![React](https://img.shields.io/badge/React-20232A?style=flat&logo=react&logoColor=61DAFB)",
+                    Vue: "![Vue](https://img.shields.io/badge/Vue.js-35495E?style=flat&logo=vue.js&logoColor=4FC08D)",
+                    "Next.js":
+                        "![Next.js](https://img.shields.io/badge/Next.js-000000?style=flat&logo=next.js&logoColor=white)",
+                    TypeScript:
+                        "![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat&logo=typescript&logoColor=white)",
+                    Express:
+                        "![Express](https://img.shields.io/badge/Express-000000?style=flat&logo=express&logoColor=white)",
+                    MongoDB:
+                        "![MongoDB](https://img.shields.io/badge/MongoDB-4EA94B?style=flat&logo=mongodb&logoColor=white)",
+                    PostgreSQL:
+                        "![PostgreSQL](https://img.shields.io/badge/PostgreSQL-316192?style=flat&logo=postgresql&logoColor=white)",
+                    Tailwind:
+                        "![Tailwind](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat&logo=tailwind-css&logoColor=white)",
+                    Redis: "![Redis](https://img.shields.io/badge/Redis-DC382D?style=flat&logo=redis&logoColor=white)",
+                    NestJS: "![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat&logo=nestjs&logoColor=white)",
+                    GraphQL:
+                        "![GraphQL](https://img.shields.io/badge/GraphQL-E10098?style=flat&logo=graphql&logoColor=white)",
+                };
+
+                let badges = `[![License: ${license}](https://img.shields.io/badge/License-${license}-yellow.svg)](https://opensource.org/licenses/${license}) `;
+                badges += `[![npm version](https://badge.fury.io/js/${encodeURIComponent(name)}.svg)](https://www.npmjs.com/package/${name}) `;
+                stack.forEach((s) => {
+                    if (stackBadges[s]) badges += stackBadges[s] + " ";
+                });
+                if (docker)
+                    badges +=
+                        "![Docker](https://img.shields.io/badge/Docker-2496ED?style=flat&logo=docker&logoColor=white)";
+
+                // ── Script table ──────────────────────────────────────────────────────────
+                const scriptDescs = {
+                    dev: "Start development server with hot reload",
+                    start: "Start the production server",
+                    build: "Build for production",
+                    test: "Run test suite",
+                    lint: "Lint source code",
+                    format: "Format with Prettier",
+                    preview: "Preview production build",
+                    deploy: "Deploy to production",
+                    seed: "Seed the database",
+                    migrate: "Run database migrations",
+                };
+
+                let scriptTable = "";
+                if (scripts.length > 0) {
+                    scriptTable = `## 📜 Available Scripts\n\n| Script | Description |\n|--------|-------------|\n`;
+                    scripts.forEach((s) => {
+                        scriptTable += `| \`npm run ${s}\` | ${scriptDescs[s] || "Run this script"} |\n`;
+                    });
+                }
+
+                // ── Env section ───────────────────────────────────────────────────────────
+                let envSection = "";
+                if (envMasked) {
+                    envSection = `## 🔐 Environment Variables\n\nCopy the example file and fill in your own values:\n\n\`\`\`bash\ncp .env.example .env\n\`\`\`\n\nThen update \`.env\`:\n\n\`\`\`env\n${envMasked}\n\`\`\`\n\n> ⚠️ **Never commit your real \`.env\` file.** Make sure \`.env\` is in your \`.gitignore\`.`;
+                }
+
+                // ── Stack section ─────────────────────────────────────────────────────────
+                let stackSection = "";
+                if (stack.length > 0) {
+                    stackSection = `## 🛠️ Tech Stack\n\n${stack.map((s) => `- **${s}**`).join("\n")}`;
+                }
+
+                // ── Usage section ─────────────────────────────────────────────────────────
+                let usageSection = "";
+                if (type === "CLI Tool") {
+                    usageSection = `## 💻 Usage\n\n\`\`\`bash\n${name} [options]\n\n# Show help\n${name} --help\n\`\`\``;
+                } else if (type === "Backend API") {
+                    usageSection = `## 💻 Usage\n\n\`\`\`bash\n# Start the server\nnpm run dev\n\`\`\`\n\nThe API will be running at \`http://localhost:3000\`\n\n### Example Request\n\n\`\`\`bash\ncurl -X GET http://localhost:3000/api/health\n\`\`\``;
+                } else if (type === "Node.js Library") {
+                    const camel = name.replace(/[-_](.)/g, (_, c) =>
+                        c.toUpperCase(),
+                    );
+                    usageSection = `## 💻 Usage\n\n\`\`\`javascript\nconst ${camel} = require('${name}');\n\n// Example\nconst result = ${camel}.doSomething();\nconsole.log(result);\n\`\`\``;
+                } else {
+                    usageSection = `## 💻 Usage\n\n\`\`\`bash\n# Start development server\nnpm run dev\n\`\`\`\n\nOpen [http://localhost:3000](http://localhost:3000) in your browser.`;
+                }
+
+                // ── Docker section ────────────────────────────────────────────────────────
+                let dockerSection = "";
+                if (docker) {
+                    dockerSection = `## 🐳 Docker\n\n\`\`\`bash\n# Build and start\ndocker-compose up --build\n\n# Detached mode\ndocker-compose up -d\n\n# Stop\ndocker-compose down\n\`\`\``;
+                }
+
+                // ── Full README ───────────────────────────────────────────────────────────
+                const sections = [
+                    `# ${formattedName}`,
+                    `> ${desc || `A ${type.toLowerCase()} built with ${stack.slice(0, 3).join(", ") || "Node.js"}.`}`,
+                    badges,
+                    `## 📋 About\n\n${desc || `**${formattedName}** is a ${type.toLowerCase()}${stack.length ? " built using " + stack.join(", ") : ""}. Add your detailed description here.`}`,
+                    `## ✨ Features\n\n- ✅ Feature one — describe it here\n- ✅ Feature two — describe it here\n- ✅ Feature three — describe it here\n- 🚧 Upcoming feature — coming soon`,
+                    stackSection,
+                    `## 📦 Prerequisites\n\n- [Node.js](https://nodejs.org/) v18+\n- [npm](https://www.npmjs.com/) v9+${docker ? "\n- [Docker](https://www.docker.com/) & Docker Compose" : ""}`,
+                    `## 🚀 Getting Started\n\n\`\`\`bash\n# Clone the repo\ngit clone https://github.com/yourusername/${name}.git\ncd ${name}\n\n# Install dependencies\nnpm install\n\`\`\``,
+                    envSection,
+                    usageSection,
+                    scriptTable,
+                    dockerSection,
+                    `## 🤝 Contributing\n\n1. Fork the repository\n2. Create your branch: \`git checkout -b feature/amazing-feature\`\n3. Commit: \`git commit -m "feat: add amazing feature"\`\n4. Push: \`git push origin feature/amazing-feature\`\n5. Open a Pull Request`,
+                    `## 📄 License\n\nThis project is licensed under the **${license} License** — see the [LICENSE](LICENSE) file for details.${author ? "\n\n© " + new Date().getFullYear() + " " + author : ""}`,
+                ].filter(Boolean);
+
+                generatedMarkdown = sections.join("\n\n---\n\n");
+
+                // ── Render ────────────────────────────────────────────────────────────────
+                const emptyState = document.getElementById("empty-state");
+                const preview = document.getElementById("md-preview");
+                const raw = document.getElementById("raw-source");
+                const downloadBar = document.getElementById("download-bar");
+                const outputLabel = document.getElementById("output-label");
+
+                emptyState.style.display = "none";
+                preview.style.display =
+                    activeTab === "preview" ? "block" : "none";
+                raw.style.display = activeTab === "raw" ? "block" : "none";
+
+                preview.innerHTML = marked.parse(generatedMarkdown);
+                raw.textContent = generatedMarkdown;
+
+                downloadBar.classList.add("show");
+                outputLabel.textContent = `${name}/README.md`;
+
+                const btn = document.getElementById("generate-btn");
+                btn.classList.remove("loading");
+                btn.innerHTML = `<svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1L14 8L8 15M2 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg> Regenerate`;
+
+                document
+                    .getElementById("scan-line")
+                    .parentElement.classList.remove("scanning");
+            }
+
+            // ── Download ────────────────────────────────────────────────────────────────
+            function downloadReadme() {
+                const blob = new Blob([generatedMarkdown], {
+                    type: "text/markdown",
+                });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "README.md";
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        </script>
+    </body>
+</html>

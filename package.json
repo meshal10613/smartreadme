@@ -1,0 +1,43 @@
+{
+    "name": "smartreadme",
+    "version": "1.0.0",
+    "description": "Generate a professional README.md by scanning your project — zero config, zero dependencies",
+    "main": "dist/src/index.js",
+    "types": "dist/src/index.d.ts",
+    "bin": {
+        "smartreadme": "./dist/bin/cli.js"
+    },
+    "scripts": {
+        "build": "tsc --project tsconfig.json",
+        "dev": "tsc --project tsconfig.json --watch",
+        "start": "node dist/bin/cli.js",
+        "test": "ts-node --project tsconfig.json test/test.ts",
+        "typecheck": "tsc --noEmit",
+        "prepublishOnly": "npm run build"
+    },
+    "engines": {
+        "node": ">=18.0.0",
+        "npm": ">=9.0.0"
+    },
+    "keywords": [
+        "readme",
+        "generator",
+        "cli",
+        "documentation",
+        "markdown",
+        "typescript",
+        "scaffold"
+    ],
+    "author": "",
+    "license": "MIT",
+    "dependencies": {},
+    "devDependencies": {
+        "typescript": "^5.4.5",
+        "ts-node": "^10.9.2",
+        "@types/node": "^20.12.0"
+    },
+    "files": [
+        "dist",
+        "README.md"
+    ]
+}

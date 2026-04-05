@@ -1,0 +1,195 @@
+import path from "path";
+import { scanProject, generateExampleValue, scanEnvFile } from "../src/scanner";
+import { generateReadme } from "../src/generator";
+import type { ProjectData } from "../src/types";
+
+console.log("\n🧪 Running smartreadme TypeScript tests...\n");
+
+let passed = 0;
+let failed = 0;
+
+function test(label: string, fn: () => void): void {
+    try {
+        fn();
+        console.log(`  ✅ ${label}`);
+        passed++;
+    } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        console.log(`  ❌ ${label}`);
+        console.log(`     ${msg}`);
+        failed++;
+    }
+}
+
+function assert(condition: boolean, msg: string): void {
+    if (!condition) throw new Error(msg);
+}
+
+// ── Scanner tests ─────────────────────────────────────────────────────────────
+
+const projectRoot = path.join(__dirname, "..");
+const data: ProjectData = scanProject(projectRoot);
+
+test("scanProject returns an object", () => {
+    assert(typeof data === "object" && data !== null, "Expected object");
+});
+
+test("scanProject.name is a non-empty string", () => {
+    assert(
+        typeof data.name === "string" && data.name.length > 0,
+        `name="${data.name}"`,
+    );
+});
+
+test("scanProject.version is a semver-like string", () => {
+    assert(/^\d+\.\d+\.\d+/.test(data.version), `version="${data.version}"`);
+});
+
+test("scanProject.projectType is a valid type", () => {
+    const validTypes = [
+        "CLI Tool",
+        "Backend API",
+        "Node.js Library",
+        "Full-Stack Web App",
+        "Frontend Web App",
+        "Desktop App",
+        "Node.js Project",
+    ];
+    assert(validTypes.includes(data.projectType), `Got: ${data.projectType}`);
+});
+
+test("scanProject.scripts is a plain object", () => {
+    assert(
+        typeof data.scripts === "object" && !Array.isArray(data.scripts),
+        "scripts is not an object",
+    );
+});
+
+test("scanProject.stack is an array", () => {
+    assert(Array.isArray(data.stack), "stack is not an array");
+});
+
+test("scanProject.envInfo has a found boolean", () => {
+    assert(
+        typeof data.envInfo.found === "boolean",
+        "envInfo.found not boolean",
+    );
+});
+
+test("scanProject.configs has all expected keys", () => {
+    const keys = [
+        "docker",
+        "eslint",
+        "prettier",
+        "ci",
+        "license",
+        "contributing",
+        "changelog",
+    ];
+    for (const k of keys) {
+        assert(k in data.configs, `Missing configs.${k}`);
+    }
+});
+
+// ── generateExampleValue tests ────────────────────────────────────────────────
+
+test("masks DB_PASSWORD as secret", () => {
+    assert(
+        generateExampleValue("DB_PASSWORD") === "your_secret_here",
+        "wrong value",
+    );
+});
+
+test("masks OPENAI_API_KEY correctly", () => {
+    assert(
+        generateExampleValue("OPENAI_API_KEY") === "your_api_key_here",
+        "wrong value",
+    );
+});
+
+test("masks JWT_TOKEN correctly", () => {
+    assert(
+        generateExampleValue("JWT_TOKEN") === "your_token_here",
+        "wrong value",
+    );
+});
+
+test("masks PORT correctly", () => {
+    assert(generateExampleValue("PORT") === "3000", "wrong value");
+});
+
+test("masks DATABASE_URL with mongo placeholder", () => {
+    const val = generateExampleValue("DATABASE_URL");
+    assert(
+        val.startsWith("mongodb://") || val.startsWith("postgresql://"),
+        `Got: ${val}`,
+    );
+});
+
+test("masks REDIS_URL correctly", () => {
+    const val = generateExampleValue("REDIS_URL");
+    assert(val.startsWith("redis://"), `Got: ${val}`);
+});
+
+test("masks NODE_ENV correctly", () => {
+    assert(generateExampleValue("NODE_ENV") === "development", "wrong value");
+});
+
+// ── scanEnvFile tests ─────────────────────────────────────────────────────────
+
+test("scanEnvFile returns found:false when no .env exists", () => {
+    const result = scanEnvFile("/tmp/nonexistent-project-xyz");
+    assert(result.found === false, `Expected found:false, got ${result.found}`);
+});
+
+// ── generateReadme tests ──────────────────────────────────────────────────────
+
+const readme = generateReadme(data);
+
+test("generateReadme returns a non-empty string", () => {
+    assert(
+        typeof readme === "string" && readme.length > 100,
+        "Too short or not a string",
+    );
+});
+
+test("README starts with a # heading", () => {
+    assert(readme.startsWith("#"), "Does not start with #");
+});
+
+test("README contains About section", () => {
+    assert(readme.includes("## 📋 About"), "Missing About section");
+});
+
+test("README contains Getting Started section", () => {
+    assert(
+        readme.includes("Getting Started"),
+        "Missing Getting Started section",
+    );
+});
+
+test("README contains License section", () => {
+    assert(readme.includes("## 📄 License"), "Missing License section");
+});
+
+test("README contains Contributing section", () => {
+    assert(
+        readme.includes("## 🤝 Contributing"),
+        "Missing Contributing section",
+    );
+});
+
+test("README does not leak real env secrets", () => {
+    assert(!readme.includes("sk-real"), "Leaked real env value");
+    assert(!readme.includes("super_secret_key"), "Leaked real env value");
+});
+
+test("README has valid markdown heading structure", () => {
+    const h2Count = (readme.match(/^## /gm) ?? []).length;
+    assert(h2Count >= 3, `Expected at least 3 h2 sections, got ${h2Count}`);
+});
+
+// ── Summary ───────────────────────────────────────────────────────────────────
+
+console.log(`\n  ${passed} passed, ${failed} failed\n`);
+if (failed > 0) process.exit(1);
