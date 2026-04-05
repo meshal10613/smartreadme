@@ -28,13 +28,20 @@
         "typescript",
         "scaffold"
     ],
-    "author": "",
+    "author": "Syed Mohiuddin Meshal <syedmohiuddinmeshal24@gmail.com>",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/meshal10613/smartreadme.git"
+    },
+    "homepage": "https://www.npmjs.com/package/smartreadme",
+    "bugs": {
+        "url": "https://github.com/meshal10613/smartreadme/issues"
+    },
     "license": "MIT",
-    "dependencies": {},
     "devDependencies": {
-        "typescript": "^5.4.5",
+        "@types/node": "^20.12.0",
         "ts-node": "^10.9.2",
-        "@types/node": "^20.12.0"
+        "typescript": "^6.0.2"
     },
     "files": [
         "dist",
